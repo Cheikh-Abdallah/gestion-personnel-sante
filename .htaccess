@@ -1,1 +1,12 @@
+# Redirige tout le trafic vers /public
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
 
+# Interdit l'accès aux dossiers sensibles
+<FilesMatch "\.(env|sql|log|json|lock|md)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes
